@@ -56,6 +56,14 @@
       firmwarePath = "/boot";
     };
 
+    # nvmd/nixos-raspberrypi#293: nixpkgs linux-headers >= 7.3 use __u128 in
+    # arm64 UAPI, but vendor kernels < 7.3 lack the tools/ typedef. PR #296
+    # fixed this on `develop`; `main` (stable) does not have it yet.
+    # Remove once main applies tools_128bit_types to vendor kernels.
+    boot.kernelPatches = lib.optionals (pkgs.kernelPatches ? tools_128bit_types) [
+      pkgs.kernelPatches.tools_128bit_types
+    ];
+
     sops = {
       age.keyFile = lib.mkForce "/etc/sops/age/key.txt";
       secrets = {

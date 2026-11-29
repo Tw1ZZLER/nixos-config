@@ -17,9 +17,6 @@
     ...
   }: {
     imports = with self.nixosModules; [
-      # Kernel settings
-      sysrq
-
       nixpkgs-config
 
       malenia-disko

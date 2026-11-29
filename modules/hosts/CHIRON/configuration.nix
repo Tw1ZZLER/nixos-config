@@ -6,10 +6,10 @@
   flake.nixosConfigurations.CHIRON = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       inputs.home-manager.nixosModules.home-manager
-      self.nixosModules.CHIRON # this is defined right -----> |
-    ]; #                                                      ↓
-  }; #      |  <-----------------------------------------------
-  #         ↓  here (as well as hardware-configuration.nix)
+      self.nixosModules.CHIRON
+    ];
+  };
+
   flake.nixosModules.CHIRON = {pkgs, ...}: {
     imports = with self.nixosModules; [
       # Nixpkgs

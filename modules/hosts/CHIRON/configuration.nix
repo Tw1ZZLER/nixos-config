@@ -16,22 +16,18 @@
       nixpkgs-config
 
       # CLI Programs
-      bash
-      fish
       sops
-      trashy
 
       # Services
       ssh
       tailscale
 
       # System
-      user-tw1zzler
-      user-root
       nix-wrapper
-      pipewire
       locale
       sshGitHosts
+      user-tw1zzler
+      user-root
 
       # Virtualisation
       build-system-aarch64

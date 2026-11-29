@@ -24,10 +24,11 @@
       sops
 
       # Services
-      ssh
-      tailscale
       nextcloud
       pi-hole
+      ssh
+      syncthing
+      tailscale
       vaultwarden
       # step-ca
 
@@ -36,7 +37,6 @@
       malenia-wifi
       nix-wrapper
       server-networking
-      syncthing
       user-tw1zzler
       user-root
     ];

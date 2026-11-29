@@ -17,25 +17,28 @@
     ...
   }: {
     imports = with self.nixosModules; [
+      # Nixpkgs
       nixpkgs-config
 
-      malenia-disko
-      server-networking
-      ssh
-      syncthing
-      tailscale
+      # CLI Programs
       sops
-      user-tw1zzler
-      user-root
-      nix-wrapper
 
-      # Homelab stuff
+      # Services
+      ssh
+      tailscale
       nextcloud
       pi-hole
       vaultwarden
       # step-ca
 
+      # System
+      malenia-disko
       malenia-wifi
+      nix-wrapper
+      server-networking
+      syncthing
+      user-tw1zzler
+      user-root
     ];
 
     environment.systemPackages = [pkgs.dig];

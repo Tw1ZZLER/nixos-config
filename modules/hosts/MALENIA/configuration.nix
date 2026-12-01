@@ -67,10 +67,6 @@
       pkgs.kernelPatches.tools_128bit_types
     ];
 
-    sops.secrets = {
-      malenia-pihole-admin-password = {};
-    };
-
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
     system.stateVersion = "25.11";
   };

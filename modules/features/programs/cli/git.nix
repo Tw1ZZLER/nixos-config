@@ -1,11 +1,9 @@
 {inputs, ...}: {
   flake.homeModules.git.programs.git = {
     enable = true;
-    settings = {
-      user = {
-        name = "Corbin";
-        email = inputs.nix-secrets.emails.gitHub;
-      };
+    settings.user = {
+      name = "Corbin";
+      email = inputs.nix-secrets.emails.gitHub;
     };
     signing = {
       format = "ssh";

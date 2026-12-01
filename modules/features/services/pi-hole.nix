@@ -1,10 +1,6 @@
 # Enable Pi-hole service
 # credit: https://nixos.wiki/wiki/Pi-hole
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.nixosModules.pi-hole = {...}: let
     domain = "tw1zzler.net";
     hostName = "pihole.tw1zzler.net";

@@ -27,7 +27,10 @@
     # Let's Encrypt via Cloudflare DNS-01 (same token as Nextcloud).
     security.acme = {
       acceptTerms = true;
-      defaults.email = inputs.nix-secrets.emails.personal;
+      defaults = {
+        email = inputs.nix-secrets.emails.personal;
+        dnsResolver = "1.1.1.1:53";
+      };
 
       certs."vault.tw1zzler.net" = {
         dnsProvider = "cloudflare";

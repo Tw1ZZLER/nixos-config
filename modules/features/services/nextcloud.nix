@@ -50,7 +50,10 @@
     # Let's Encrypt via Cloudflare DNS-01 (works with Tailscale-only A records)
     security.acme = {
       acceptTerms = true;
-      defaults.email = inputs.nix-secrets.emails.personal;
+      defaults = {
+        email = inputs.nix-secrets.emails.personal;
+        dnsResolver = "1.1.1.1:53";
+      };
 
       certs.${hostName} = {
         dnsProvider = "cloudflare";

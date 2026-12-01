@@ -6,13 +6,17 @@
   ...
 }: {
   flake.nixosModules.pi-hole = {...}: let
+    domain = "tw1zzler.net";
+    hostName = "pihole.tw1zzler.net";
+    port = 8081;
+
     malenia-ip = inputs.nix-secrets.ip-address.vpn.malenia;
     # Local DNS names served by Pi-hole /etc/hosts for Tailscale clients
     localHosts = [
+      hostName
+      "pihole"
       "cloud.tw1zzler.net"
       "cloud"
-      "pihole.tw1zzler.net"
-      "pihole"
       "vault.tw1zzler.net"
       "vault"
     ];
@@ -42,7 +46,7 @@
             "6,${malenia-ip}"
           ];
           domain = [
-            "tw1zzler.net,${malenia-ip}/32,local"
+            "${domain},${malenia-ip}/32,local"
           ];
         };
       };
@@ -56,7 +60,7 @@
         queryLogDeleter.enable = true;
         settings = {
           dns = {
-            domain = "tw1zzler.net";
+            inherit domain;
             domainNeeded = true;
             expandHosts = true;
             listeningMode = "ALL";
@@ -73,14 +77,14 @@
 
       pihole-web = {
         enable = true;
-        ports = [8081];
-        hostName = "pihole.tw1zzler.net";
+        ports = [port];
+        inherit hostName;
       };
 
       resolved.enable = false;
 
       nginx.virtualHosts."pihole.tw1zzler.net".locations."/" = {
-        proxyPass = "http://127.0.0.1:8081/";
+        proxyPass = "http://127.0.0.1:${port}/";
         proxyWebsockets = true;
       };
 

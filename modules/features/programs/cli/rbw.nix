@@ -1,6 +1,5 @@
 # rbw CLI for managing Bitwarden secrets; rbw-agent is the SSH agent
 {
-  self,
   inputs,
   ...
 }: {
@@ -9,6 +8,7 @@
       enable = true;
       settings = {
         email = inputs.nix-secrets.emails.personal;
+        base_url = "https://vault.tw1zzler.net";
         lock_timeout = 604800;
         pinentry = pkgs.pinentry-curses;
       };

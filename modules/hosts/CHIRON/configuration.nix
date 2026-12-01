@@ -33,18 +33,14 @@
       build-system-aarch64
     ];
 
+    # Networking
+    networking = {
+      hostName = "CHIRON";
+      networkmanager.enable = true;
+    };
+
     # Timezone
     time.timeZone = "America/Detroit";
-
-    # Home-manager configuration
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      extraSpecialArgs = {inherit inputs;};
-      users.tw1zzler.imports = [
-        self.homeModules."tw1zzler@CHIRON"
-      ];
-    };
 
     boot = {
       # Boot loader
@@ -61,13 +57,7 @@
       kernelPackages = pkgs.linuxPackages_latest;
     };
 
-    # Networking
-    networking = {
-      hostName = "CHIRON";
-      networkmanager.enable = true;
-    };
-
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
-    system.stateVersion = "24.11";
+    system.stateVersion = "26.06";
   };
 }

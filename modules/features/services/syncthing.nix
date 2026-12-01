@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}: let
+{inputs, ...}: let
   syncthingModule = {
     config,
     lib,

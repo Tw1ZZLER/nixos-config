@@ -1,10 +1,6 @@
 # Virt-Manager with QEMU-KVM and libvirt
 {
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.virt-manager = {...}: {
+  flake.nixosModules.virt-manager = {
     programs.virt-manager.enable = true;
 
     # Im pretty sure these next two lines do identical things

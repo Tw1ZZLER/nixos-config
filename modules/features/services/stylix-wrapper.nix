@@ -1,9 +1,5 @@
 # Enable Stylix theme manager
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.homeModules.stylix-wrapper = {pkgs, ...}: {
     # Fix GTK4 theme warning
     # gtk.gtk4.theme = config.gtk.theme;

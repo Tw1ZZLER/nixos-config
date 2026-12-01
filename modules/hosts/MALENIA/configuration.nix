@@ -24,6 +24,7 @@
       sops
 
       # Services
+      acme-cloudflare
       nextcloud
       pi-hole
       ssh
@@ -40,6 +41,8 @@
       user-tw1zzler
       user-root
     ];
+
+    tw1zzler.acme.enable = true;
 
     # dix >= 3 is required on the remote for `nh os switch --target-host` diffs
     environment.systemPackages = with pkgs; [dig dix];
@@ -65,12 +68,9 @@
       pkgs.kernelPatches.tools_128bit_types
     ];
 
-    sops = {
-      secrets = {
-        malenia-wifi-superbad-psk = {};
-        malenia-pihole-admin-password = {};
-        cloudflare-dns-api-token = {};
-      };
+    sops.secrets = {
+      malenia-wifi-superbad-psk = {};
+      malenia-pihole-admin-password = {};
     };
 
     # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion

@@ -21,6 +21,8 @@
       "vault"
     ];
   in {
+    tw1zzler.acme.domains = [hostName];
+
     networking = {
       nameservers = ["127.0.0.1" "::1"];
       firewall = {

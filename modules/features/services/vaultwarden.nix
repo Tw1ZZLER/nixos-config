@@ -8,6 +8,8 @@
     hostName = "vault.tw1zzler.net";
     port = 8222;
   in {
+    tw1zzler.acme.domains = [hostName];
+
     services.vaultwarden = {
       enable = true;
       dbBackend = "sqlite";
@@ -19,23 +21,7 @@
       };
     };
 
-    # Let's Encrypt via Cloudflare DNS-01 (same token as Nextcloud).
-    security.acme = {
-      acceptTerms = true;
-      defaults = {
-        email = inputs.nix-secrets.emails.personal;
-        dnsResolver = "1.1.1.1:53";
-      };
-
-      certs."vault.tw1zzler.net" = {
-        dnsProvider = "cloudflare";
-        environmentFile = config.sops.secrets.cloudflare-dns-api-token.path;
-        group = "nginx";
-      };
-    };
-
     services.nginx = {
-      enable = true;
       recommendedProxySettings = true;
       recommendedGzipSettings = true;
       virtualHosts.${hostName}.locations."/" = {
@@ -43,10 +29,6 @@
         proxyWebsockets = true;
       };
     };
-
-    users.users.nginx.extraGroups = ["acme"];
-
-    networking.firewall.allowedTCPPorts = [80 443];
 
     environment.systemPackages = with pkgs; [restic sqlite];
 

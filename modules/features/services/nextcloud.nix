@@ -7,6 +7,8 @@
   }: let
     hostName = "cloud.tw1zzler.net";
   in {
+    tw1zzler.acme.domains = [hostName];
+
     environment.etc."nextcloud-admin-pass".text = "PWD";
 
     services.nextcloud = {
@@ -36,40 +38,8 @@
         default_phone_region = "DE";
         log_type = "systemd";
         serverid = 0;
-
-        trusted_domains = [
-          hostName
-        ];
+        trusted_domains = [hostName];
       };
     };
-
-    # Let's Encrypt via Cloudflare DNS-01 (works with Tailscale-only A records)
-    security.acme = {
-      acceptTerms = true;
-      defaults = {
-        email = inputs.nix-secrets.emails.personal;
-        dnsResolver = "1.1.1.1:53";
-      };
-
-      certs.${hostName} = {
-        dnsProvider = "cloudflare";
-        environmentFile = config.sops.secrets.cloudflare-dns-api-token.path;
-        group = "nginx";
-      };
-    };
-
-    services.nginx = {
-      enable = true;
-      virtualHosts.${hostName} = {
-        forceSSL = true;
-        enableACME = true;
-        # Required for DNS-01 (skip HTTP challenge webroot).
-        acmeRoot = null;
-      };
-    };
-
-    users.users.nginx.extraGroups = ["acme"];
-
-    networking.firewall.allowedTCPPorts = [80 443];
   };
 }

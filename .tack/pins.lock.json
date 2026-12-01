@@ -75,9 +75,9 @@
     "type": "git",
     "url": "ssh://git@codeberg.org/Tw1ZZLER/nix-secrets.git",
     "ref": "refs/heads/main",
-    "rev": "bb48c932217af4c5442e89a2141d1c182e98c1ca",
-    "narHash": "sha256-AW/nvFdFcdDD+Gcfc46YZuNdi6RDBbrBEIcBZlhiAoE=",
-    "lastModified": 1796100647
+    "rev": "ea3789179d744b51cb01946bfe5893b154af712a",
+    "narHash": "sha256-J5Q7mylyvK2xVsMp0CiRCCOL+bhgaFDboseC4ZxvvTY=",
+    "lastModified": 1796105990
   },
   "nix-xilinx": {
     "type": "github",

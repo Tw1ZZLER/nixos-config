@@ -1,8 +1,5 @@
 # rbw CLI for managing Bitwarden secrets; rbw-agent is the SSH agent
-{
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.homeModules.rbw = {pkgs, ...}: {
     programs.rbw = {
       enable = true;

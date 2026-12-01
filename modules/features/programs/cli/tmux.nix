@@ -1,9 +1,5 @@
 # terminal multiplexer
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.homeModules.tmux = {pkgs, ...}: {
     programs.tmux = {
       enable = true;

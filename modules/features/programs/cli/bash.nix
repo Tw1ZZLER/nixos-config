@@ -1,9 +1,5 @@
 # Enable bash shell configuration
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.nixosModules.bash = {pkgs, ...}: {
     programs.bash = {
       # Execute fish in case we aren't using a login shell

@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.homeModules.neovim =
     # Vimridian is named after the Between the Buried and Me song, Viridian
     # It is a beautiful song with a bass solo and is the precursor to one of the

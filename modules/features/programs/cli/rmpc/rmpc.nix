@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.homeModules.rmpc = {pkgs, ...}: {
     home.packages = [pkgs.cava];
 

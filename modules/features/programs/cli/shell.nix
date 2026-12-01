@@ -1,9 +1,5 @@
 # My personal shell environment with commonly used utilities
-{
-  self,
-  inputs,
-  ...
-}: {
+{self, ...}: {
   flake.homeModules.shell = {pkgs, ...}: {
     imports = with self.homeModules; [
       btop

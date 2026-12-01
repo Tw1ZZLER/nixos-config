@@ -1,8 +1,4 @@
 {
-  self,
-  inputs,
-  ...
-}: {
   # https://nixos.wiki/wiki/Fish
   # Vendor completions provided by Nixpkgs require this module to be enabled.
   flake.nixosModules.fish = {pkgs, ...}: {

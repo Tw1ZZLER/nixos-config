@@ -81,8 +81,8 @@
 
       resolved.enable = false;
 
-      nginx.virtualHosts."pihole.tw1zzler.net".locations."/" = {
-        proxyPass = "http://127.0.0.1:${port}/";
+      nginx.virtualHosts.${hostName}.locations."/" = {
+        proxyPass = "http://127.0.0.1:${toString port}/";
         proxyWebsockets = true;
       };
 

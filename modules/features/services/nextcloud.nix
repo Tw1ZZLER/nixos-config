@@ -1,9 +1,5 @@
 # Enable Nextcloud service
-{
-  self,
-  inputs,
-  ...
-}: {
+{...}: {
   flake.nixosModules.nextcloud = {
     config,
     pkgs,

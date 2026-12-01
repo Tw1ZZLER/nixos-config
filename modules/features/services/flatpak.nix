@@ -4,7 +4,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.flatpak = {...}: {
+  flake.nixosModules.flatpak = {
     imports = [
       inputs.nix-flatpak.nixosModules.nix-flatpak
       self.nixosModules.misc-usr-fix
@@ -12,7 +12,7 @@
     services.flatpak.enable = true;
   };
 
-  flake.homeModules.flatpak = {...}: {
+  flake.homeModules.flatpak = {
     imports = [
       inputs.nix-flatpak.homeManagerModules.nix-flatpak
     ];

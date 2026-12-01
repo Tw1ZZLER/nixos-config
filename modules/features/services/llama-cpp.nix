@@ -1,9 +1,5 @@
 # llama.cpp inference engine
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.nixosModules.llama-cpp = {pkgs, ...}: let
     # Host path. /home/tw1zzler is mode 0700, and the unit sets ProtectHome=true,
     # so llama-server cannot open this path itself (Permission denied).

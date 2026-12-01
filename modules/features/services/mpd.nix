@@ -1,14 +1,6 @@
 # Enable MPD music server
 {
-  self,
-  inputs,
-  ...
-}: {
-  flake.homeModules.mpd = {
-    config,
-    pkgs,
-    ...
-  }: {
+  flake.homeModules.mpd = {config, ...}: {
     services.mpd = {
       enable = true;
       musicDirectory = "/home/tw1zzler/media/music";

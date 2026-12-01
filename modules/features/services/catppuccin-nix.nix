@@ -1,6 +1,6 @@
 # Catppuccin-specific styling, alternative to Stylix
 {inputs, ...}: {
-  flake.homeModules.catppuccin-nix = {...}: {
+  flake.homeModules.catppuccin-nix = {
     imports = [
       inputs.catppuccin.homeModules.catppuccin
     ];
@@ -13,7 +13,7 @@
     };
   };
 
-  flake.nixosModules.catppuccin-nix = {...}: {
+  flake.nixosModules.catppuccin-nix = {
     imports = [
       inputs.catppuccin.nixosModules.catppuccin
     ];

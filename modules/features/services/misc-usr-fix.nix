@@ -1,10 +1,6 @@
 # Fixes for non-Nix applications
 # credit: https://wiki.nixos.org/wiki/Fixes_for_non-Nix_applications#Flatpak,_Distrobox,_Appimage_and_other_non-Nix_applications_can't_find_system_fonts/icons/themes
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.nixosModules.misc-usr-fix = {pkgs, ...}: let
     # Mount options for the bind mounts
     mountOptions = [

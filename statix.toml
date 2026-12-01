@@ -1,0 +1,36 @@
+# statix.toml
+
+# Lint rules to disable (by rule name)
+disabled = [
+  # "manual_inherit",
+  # "manual_inherit_from",
+  # "eta_reduction",
+  # "useless_parens",
+  "empty_pattern",
+  # "repeated_keys",
+  # "bool_comparison",
+  # "empty_let_in",
+  # "unquoted_uri",
+  # "legacy_let_syntax",
+  # "collapsible_let_in",
+  # "deprecated_is_null",
+  # "deprecated_to_path",
+  # "bool_simplification",
+  # "redundant_pattern_bind",
+  # "unquoted_splice",
+  # "legacy_ascii_escape",
+  # "no_effect_with",
+  # "manual_let_in",
+  # "empty_inherit"
+]
+
+# Files or directories to ignore (supports glob patterns)
+ignore = [
+  "result",
+  "result-*",
+  ".direnv/**",
+  "hardware-configuration.nix",
+]
+
+# Minimum Nix version to target for version-specific lints (e.g., "2.4", "2.18")
+nix_version = "2.18"

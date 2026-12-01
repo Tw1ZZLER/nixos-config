@@ -1,14 +1,8 @@
 # Graphics stuffs
 # (https://wiki.nixos.org/wiki/Intel_Graphics)
 # https://nixos.org/manual/nixos/stable/#sec-gpu-accel
-{self,inputs,...}:{
-flake.nixosModules.intel-graphics = 
-
 {
-  pkgs,
-  ...
-}:
-{
+  flake.nixosModules.intel-graphics = {pkgs, ...}: {
     hardware.graphics = {
       enable = true; # Enable OpenGL (graphics)
       extraPackages = with pkgs; [

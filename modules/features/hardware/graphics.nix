@@ -1,9 +1,5 @@
 # Default graphics setup for NixOS systems
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.nixosModules.graphics = {pkgs, ...}: {
     hardware.graphics = {
       enable = true;

@@ -1,10 +1,6 @@
 # Enable Argonne Printers Configuration
 {
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.argonne-printers = {...}: {
+  flake.nixosModules.argonne-printers = {
     hardware.printers.ensurePrinters = [
       # Argonne Printers
       {

@@ -48,15 +48,16 @@
     };
 
     # Let's Encrypt via Cloudflare DNS-01 (works with Tailscale-only A records).
-    # Expects a sops secret whose contents are an environment file:
+    # Expects sops secret `cloudflare-dns-api-token` as an environment file:
     #   CLOUDFLARE_DNS_API_TOKEN=...
+    #   CLOUDFLARE_ZONE_API_TOKEN=...   # same token is fine
     security.acme = {
       acceptTerms = true;
       defaults.email = inputs.nix-secrets.emails.personal;
 
       certs.${hostName} = {
         dnsProvider = "cloudflare";
-        # environmentFile = config.sops.secrets.cloudflare-dns-api-token.path;
+        environmentFile = config.sops.secrets.cloudflare-dns-api-token.path;
         group = "nginx";
       };
     };

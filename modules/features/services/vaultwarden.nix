@@ -24,21 +24,27 @@
       };
     };
 
-    # 2. Configure ACME / Let's Encrypt for automatic HTTPS certificates
+    # Let's Encrypt via Cloudflare DNS-01 (same token as Nextcloud).
     security.acme = {
       acceptTerms = true;
       defaults.email = inputs.nix-secrets.emails.personal;
+
+      certs."vault.tw1zzler.net" = {
+        dnsProvider = "cloudflare";
+        environmentFile = config.sops.secrets.cloudflare-dns-api-token.path;
+        group = "nginx";
+      };
     };
 
-    # 3. Nginx Reverse Proxy with WebSocket support
     services.nginx = {
       enable = true;
       recommendedProxySettings = true;
       recommendedGzipSettings = true;
 
       virtualHosts."vault.tw1zzler.net" = {
-        enableACME = true;
         forceSSL = true;
+        enableACME = true;
+        acmeRoot = null;
 
         locations."/" = {
           proxyPass = "http://127.0.0.1:${toString config.services.vaultwarden.config.ROCKET_PORT}";
@@ -47,7 +53,8 @@
       };
     };
 
-    # Open HTTP and HTTPS ports for Let's Encrypt verification & client access
+    users.users.nginx.extraGroups = ["acme"];
+
     networking.firewall.allowedTCPPorts = [80 443];
 
     # 1. Ensure restic package and sqlite tools are installed

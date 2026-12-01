@@ -1,10 +1,6 @@
 # Printing stuff
 # https://nixos.wiki/wiki/Printing
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.nixosModules.printing = {pkgs, ...}: {
     # CUPS (printing)
     services = {

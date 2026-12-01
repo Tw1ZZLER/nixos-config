@@ -1,9 +1,5 @@
 # Enable tuigreet + greetd display manager
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.nixosModules.tuigreet = {pkgs, ...}: {
     services.greetd = {
       enable = true;

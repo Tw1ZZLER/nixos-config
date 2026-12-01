@@ -2,10 +2,6 @@
 # I took quite a bit of this from https://codeberg.org/kiara/dots/src/branch/main/system/niri/default.nix
 # Thank you!!
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.nixosModules.niri = {pkgs, ...}: {
     programs.niri.enable = true;
 

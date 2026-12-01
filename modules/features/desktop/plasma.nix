@@ -1,9 +1,5 @@
 # Enable KDE Plasma desktop environment
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.nixosModules.plasma = {pkgs, ...}: {
     services.desktopManager.plasma6.enable = true;
 

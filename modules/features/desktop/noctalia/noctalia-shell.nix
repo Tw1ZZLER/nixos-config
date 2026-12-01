@@ -1,9 +1,5 @@
 # Enable Noctalia Shell
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.homeModules.noctalia-shell = {lib, ...}: {
     # import the home manager module
     imports = [

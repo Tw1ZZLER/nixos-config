@@ -1,11 +1,7 @@
 # Now this is Meta (Configuring Nix with Nix in Nix)
 # Enable opinionated Nix configuration wrapper
 {
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.nix-wrapper = {...}: {
+  flake.nixosModules.nix-wrapper = {
     programs.nix-ld.enable = true;
     nix = {
       settings = {

@@ -25,7 +25,6 @@
       # System
       nix-wrapper
       locale
-      sshGitHosts
       user-tw1zzler
       user-root
 

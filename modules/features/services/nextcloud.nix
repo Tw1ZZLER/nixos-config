@@ -47,10 +47,7 @@
       };
     };
 
-    # Let's Encrypt via Cloudflare DNS-01 (works with Tailscale-only A records).
-    # Expects sops secret `cloudflare-dns-api-token` as an environment file:
-    #   CLOUDFLARE_DNS_API_TOKEN=...
-    #   CLOUDFLARE_ZONE_API_TOKEN=...   # same token is fine
+    # Let's Encrypt via Cloudflare DNS-01 (works with Tailscale-only A records)
     security.acme = {
       acceptTerms = true;
       defaults.email = inputs.nix-secrets.emails.personal;

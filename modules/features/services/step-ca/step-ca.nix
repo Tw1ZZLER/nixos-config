@@ -1,10 +1,6 @@
 # Enable step-ca service for certificates
 {
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.step-ca = {...}: {
+  flake.nixosModules.step-ca = {
     # 1. Configure the step-ca service
     services.step-ca = {
       enable = true;

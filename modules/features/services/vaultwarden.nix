@@ -32,26 +32,22 @@
 
     environment.systemPackages = with pkgs; [restic sqlite];
 
+    # Restic encrypts the repo with this password (not auth — encryption at rest).
+    sops.secrets.vaultwarden-restic-password = {};
+
     services.restic.backups.vaultwarden = {
+      initialize = true;
       timerConfig = {
         OnCalendar = "daily";
         Persistent = true;
       };
       repository = "/var/backups/vaultwarden";
-      passwordFile = "/var/lib/secrets/restic-password";
-
-      # Paths to back up: Vaultwarden database, attachments, and secrets
-      paths = [
-        "/var/lib/vaultwarden"
-      ];
-
-      # Safely freeze/dump SQLite database right before restic runs
+      passwordFile = config.sops.secrets.vaultwarden-restic-password.path;
+      paths = ["/var/lib/vaultwarden"];
       backupPrepareCommand = ''
         ${pkgs.sqlite}/bin/sqlite3 /var/lib/vaultwarden/db.sqlite3 \
           ".backup '/var/lib/vaultwarden/db.sqlite3.bak'"
       '';
-
-      # Prune old backups automatically (Keep last 7 daily, 4 weekly, 12 monthly)
       pruneOpts = [
         "--keep-daily 7"
         "--keep-weekly 4"

@@ -35,7 +35,6 @@
 
       # System
       malenia-disko
-      malenia-wifi
       nix-wrapper
       server-networking
       user-tw1zzler
@@ -69,7 +68,6 @@
     ];
 
     sops.secrets = {
-      malenia-wifi-superbad-psk = {};
       malenia-pihole-admin-password = {};
     };
 

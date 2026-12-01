@@ -11,6 +11,7 @@
       fastfetch
       fish
       git
+      lazygit
       neovim
       nix-helper
       nix-index

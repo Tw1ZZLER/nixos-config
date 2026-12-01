@@ -1,9 +1,5 @@
 # Catppuccin-specific styling, alternative to Stylix
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.homeModules.catppuccin-nix = {...}: {
     imports = [
       inputs.catppuccin.homeModules.catppuccin

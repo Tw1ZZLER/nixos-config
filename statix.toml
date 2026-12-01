@@ -6,7 +6,7 @@ disabled = [
   # "manual_inherit_from",
   # "eta_reduction",
   # "useless_parens",
-  "empty_pattern",
+  # "empty_pattern",
   # "repeated_keys",
   # "bool_comparison",
   # "empty_let_in",

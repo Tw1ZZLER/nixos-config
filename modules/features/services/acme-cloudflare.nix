@@ -1,11 +1,7 @@
 # Shared Cloudflare DNS-01 ACME defaults for Tailscale-only hosts.
 # Import this module, list domains, and define nginx locations as usual —
 # SSL/ACME flags are applied automatically.
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.nixosModules.acme-cloudflare = {
     config,
     lib,

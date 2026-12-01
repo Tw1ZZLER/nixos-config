@@ -26,6 +26,12 @@
 
       extraApps = {
         inherit (config.services.nextcloud.package.packages.apps) news contacts calendar tasks;
+        # https://apps.nextcloud.com/apps/integration_google
+        integration_google = pkgs.fetchNextcloudApp {
+          url = "https://github.com/nextcloud-releases/integration_google/releases/download/v4.4.0/integration_google-v4.4.0.tar.gz";
+          hash = "sha256-TUz/scI3xuMSBTYvI2g7X8h3FAXv3IcadCpKPr29UHc=";
+          license = "agpl3Plus";
+        };
       };
       extraAppsEnable = true;
 

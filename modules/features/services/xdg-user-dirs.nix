@@ -2,10 +2,6 @@
 # I like these user directories better because they are easy to type
 # (and match more closely to the rest of the Linux filesystem)
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.homeModules.xdg-user-dirs = {config, ...}: {
     xdg = {
       # Enable XDG

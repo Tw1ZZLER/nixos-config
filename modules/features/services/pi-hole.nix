@@ -63,6 +63,7 @@
             hosts = [
               "${malenia-ip} cloud"
               "${malenia-ip} pihole"
+              "${malenia-ip} vault"
             ];
             upstreams = ["1.1.1.1" "8.8.8.8"];
           };

@@ -41,7 +41,8 @@
       user-root
     ];
 
-    environment.systemPackages = [pkgs.dig];
+    # dix >= 3 is required on the remote for `nh os switch --target-host` diffs
+    environment.systemPackages = with pkgs; [dig dix];
 
     # Tailscale settings for subnetting etc
     services.tailscale.useRoutingFeatures = "server";

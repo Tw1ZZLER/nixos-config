@@ -1,11 +1,7 @@
 # ONU CIFS mounting configuration for NixOS
 # https://nixos.wiki/wiki/Samba#CIFS_mount_configuration
-{
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.onu-drives = {...}: {
+{self, ...}: {
+  flake.nixosModules.onu-drives = {
     # For mount.cifs, required unless domain name resolution is not needed.
     imports = with self.nixosModules; [
       cifs

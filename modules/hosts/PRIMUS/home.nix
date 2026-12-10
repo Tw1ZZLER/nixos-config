@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.homeModules."tw1zzler@PRIMUS" = {...}: {
+  flake.homeModules."tw1zzler@PRIMUS" = {
     imports = with self.homeModules; [
       # standard shell
       shell

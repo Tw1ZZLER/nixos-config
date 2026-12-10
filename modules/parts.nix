@@ -1,11 +1,11 @@
-{ inputs, ... }: {
+{inputs, ...}: {
   imports = [
     # adds home-manager options to flake-parts
     inputs.home-manager.flakeModules.home-manager
-    inputs.flake-parts.flakeModules.modules 
+    inputs.flake-parts.flakeModules.modules
   ];
 
-  config.systems = [ 
+  config.systems = [
     "x86_64-linux"
     "aarch64-linux"
     "x86_64-darwin"

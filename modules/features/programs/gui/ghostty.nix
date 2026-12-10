@@ -1,9 +1,5 @@
 # The best terminal emulator
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.homeModules.ghostty = {pkgs, ...}: {
     programs.ghostty = {
       enable = true;

@@ -1,10 +1,6 @@
 # Xilinx tooling, including Vivado and Vitis
 # Uses overlay made available by MIT OpenCompute's nix-xilinx flake
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.nixosModules.xilinx = {
     nixpkgs.overlays = [inputs.nix-xilinx.overlay];
   };

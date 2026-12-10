@@ -1,15 +1,7 @@
 # The best browser in the world right now
 # genAttrs usage: https://noogle.dev/f/lib/genAttrs/
-{
-  self,
-  inputs,
-  ...
-}: {
-  flake.homeModules.zen-browser = {
-    pkgs,
-    lib,
-    ...
-  }: let
+{inputs, ...}: {
+  flake.homeModules.zen-browser = {pkgs, ...}: let
     system = pkgs.stdenv.hostPlatform.system;
     zenHomeModule = inputs.zen-browser.homeModules.beta;
     # zenPkg = inputs.zen-browser.packages.${system}.beta;

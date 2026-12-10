@@ -1,9 +1,5 @@
-{
-  self,
-  inputs,
-  ...
-}: {
-  flake.homeModules.discord = {...}: {
+{inputs, ...}: {
+  flake.homeModules.discord = {
     imports = [
       inputs.nixcord.homeModules.nixcord
     ];

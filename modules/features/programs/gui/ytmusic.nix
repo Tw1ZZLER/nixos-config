@@ -1,9 +1,5 @@
 # Pear desktop (alternative YouTube Music client for Linux) + Pano scrobbler  (Scrobbler that supports Libre.fm)
-{
-  self,
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.homeModules.ytmusic = {pkgs, ...}: {
     home.packages = [
       pkgs.pear-desktop

@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}: {
+{self, ...}: {
   flake.homeModules."tw1zzler@PRIMUS" = {...}: {
     imports = with self.homeModules; [
       # standard shell
@@ -56,8 +52,10 @@
 
     programs.home-manager.enable = true;
 
-    home.username = "tw1zzler";
-    home.homeDirectory = "/home/tw1zzler";
+    home = {
+      username = "tw1zzler";
+      homeDirectory = "/home/tw1zzler";
+    };
 
     # Nicely reload system units when changing configs
     systemd.user.startServices = "sd-switch";

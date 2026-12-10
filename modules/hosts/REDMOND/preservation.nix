@@ -2,12 +2,8 @@
 # Explode root on every boot!
 # credit: https://www.youtube.com/watch?v=ZKBSWS7OOb4
 # credit: https://www.vimjoyer.com/vid89-impermanent
-{
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.REDMOND = {lib, ...}: {
+{inputs, ...}: {
+  flake.nixosModules.REDMOND = {
     imports = [
       inputs.preservation.nixosModules.default
     ];

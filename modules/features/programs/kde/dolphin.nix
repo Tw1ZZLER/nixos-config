@@ -1,9 +1,5 @@
 # Enable Dolphin, a file manager for KDE.
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.homeModules.dolphin = {pkgs, ...}: {
     home.packages = with pkgs; [
       kdePackages.dolphin

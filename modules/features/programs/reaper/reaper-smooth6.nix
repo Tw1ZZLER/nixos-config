@@ -1,10 +1,6 @@
 # Automatic installation of Smooth 6 theme for REAPER
 # yes this is AI slop
 {
-  self,
-  inputs,
-  ...
-}: {
   flake.homeModules.reaper-smooth6 = {
     pkgs,
     lib,
@@ -51,37 +47,41 @@
       '';
     };
   in {
-    home.file."${reaperDir}/ColorThemes" = {
-      source = "${smooth6Theme}/ColorThemes";
-      recursive = true;
-    };
+    home = {
+      file = {
+        "${reaperDir}/ColorThemes" = {
+          source = "${smooth6Theme}/ColorThemes";
+          recursive = true;
+        };
 
-    home.file."${reaperDir}/Scripts/Cockos" = {
-      source = "${smooth6Theme}/Scripts/Cockos";
-      recursive = true;
-    };
+        "${reaperDir}/Scripts/Cockos" = {
+          source = "${smooth6Theme}/Scripts/Cockos";
+          recursive = true;
+        };
 
-    home.file."${fontDir}" = {
-      source = "${smooth6Theme}/Fonts";
-      recursive = true;
-    };
+        "${fontDir}" = {
+          source = "${smooth6Theme}/Fonts";
+          recursive = true;
+        };
+      };
 
-    # Automatic ini injector configuration utilizing absolute path strings
-    home.activation.setReaperTheme = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      REAPER_INI="$HOME/${reaperDir}/reaper.ini"
-      TARGET_PATH="$HOME/${reaperDir}/ColorThemes/Smooth_6_Dark.ReaperTheme"
+      # Automatic ini injector configuration utilizing absolute path strings
+      activation.setReaperTheme = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        REAPER_INI="$HOME/${reaperDir}/reaper.ini"
+        TARGET_PATH="$HOME/${reaperDir}/ColorThemes/Smooth_6_Dark.ReaperTheme"
 
-      if [ -f "$REAPER_INI" ]; then
-        if grep -q "^lastthemefn5=" "$REAPER_INI"; then
-          sed -i "s|^lastthemefn5=.*|lastthemefn5=$TARGET_PATH|" "$REAPER_INI"
+        if [ -f "$REAPER_INI" ]; then
+          if grep -q "^lastthemefn5=" "$REAPER_INI"; then
+            sed -i "s|^lastthemefn5=.*|lastthemefn5=$TARGET_PATH|" "$REAPER_INI"
+          else
+            sed -i "/^\[REAPER\]/a lastthemefn5=$TARGET_PATH" "$REAPER_INI"
+          fi
         else
-          sed -i "/^\[REAPER\]/a lastthemefn5=$TARGET_PATH" "$REAPER_INI"
+          # Initial file generator if running a clean user profile setup
+          mkdir -p "$(dirname "$REAPER_INI")"
+          echo -e "[REAPER]\nlastthemefn5=$TARGET_PATH" > "$REAPER_INI"
         fi
-      else
-        # Initial file generator if running a clean user profile setup
-        mkdir -p "$(dirname "$REAPER_INI")"
-        echo -e "[REAPER]\nlastthemefn5=$TARGET_PATH" > "$REAPER_INI"
-      fi
-    '';
+      '';
+    };
   };
 }

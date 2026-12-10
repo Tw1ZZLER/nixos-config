@@ -2,12 +2,8 @@
 # Explode root on every boot!
 # credit: https://www.youtube.com/watch?v=ZKBSWS7OOb4
 # credit: https://www.vimjoyer.com/vid89-impermanent
-{
-  self,
-  inputs,
-  ...
-}: {
-  flake.nixosModules.CHIRON = {lib, ...}: {
+{inputs, ...}: {
+  flake.nixosModules.CHIRON = {
     imports = [
       inputs.preservation.nixosModules.default
     ];

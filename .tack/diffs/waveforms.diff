@@ -1,0 +1,12 @@
+diff --git a/flake.nix b/flake.nix
+--- a/flake.nix
++++ b/flake.nix
+@@ -1,6 +1,8 @@
+ {
+   description = "Digilent Waveforms";
+ 
++  inputs.nixpkgs.url = "nixpkgs";
++
+   outputs = { self, nixpkgs }:
+     let systems = [ "i686-linux" "x86_64-linux" "armv7l-linux" "aarch64-linux" ];
+         names = [

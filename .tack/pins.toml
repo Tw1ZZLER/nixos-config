@@ -75,6 +75,9 @@ url = "gh:MIT-OpenCompute/xilinx-flake"
 
 [inputs.waveforms]
 url = "gh:DragonHuntrX/waveforms-flake-local"
+patches = [
+  "patches/waveforms/declare-nixpkgs.patch",
+]
 
 [inputs.nixcord]
 url = "gh:FlameFlag/nixcord"

@@ -1,7 +1,8 @@
-# Enable KDE Plasma desktop environment
+# Enable KDE Plasma desktop environment + PLM display manager
 {inputs, ...}: {
   flake.nixosModules.plasma = {pkgs, ...}: {
     services.desktopManager.plasma6.enable = true;
+    services.displayManager.plasma-login-manager.enable = true;
 
     # # Portal configuration for screen sharing, file dialogs, etc.
     # # system-level portal is needed for secrets

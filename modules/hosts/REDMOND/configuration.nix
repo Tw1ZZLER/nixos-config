@@ -18,10 +18,7 @@
       # Boot splash screen
       plymouth
 
-      # Display manager
-      tuigreet
-
-      # Desktop environment
+      # Desktop environment + display manager
       plasma
 
       # Nixpkgs

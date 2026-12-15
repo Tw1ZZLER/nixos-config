@@ -19,7 +19,7 @@
       plymouth
 
       # Display manager
-      noctalia-greeter
+      tuigreet
 
       # Desktop environment
       niri

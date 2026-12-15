@@ -9,7 +9,7 @@
         pulse.enable = true;
         alsa.enable = true;
         alsa.support32Bit = true;
-        jack.enable = true;
+        # jack.enable = true; # introduces global impurity
         wireplumber.enable = true;
       };
     };

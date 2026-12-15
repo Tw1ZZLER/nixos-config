@@ -38,7 +38,6 @@
           # anammox.enable = true;
           clearUrls.enable = true;
           fakeNitro.enable = true;
-          fixYoutubeEmbeds.enable = true;
           fixImagesQuality.enable = true;
           fixSpotifyEmbeds.enable = true;
           # friendshipRanks.enable = true;
@@ -59,7 +58,6 @@
           # UserPFP.enable = true;
           usrbg.enable = true;
           viewIcons.enable = true;
-          youtubeAdblock.enable = true;
         };
       };
       extraConfig = {

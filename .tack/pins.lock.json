@@ -239,7 +239,20 @@
     "repo": "waveforms-flake-local",
     "rev": "a2a138e2d016257dc79f7116204a1594624854b4",
     "narHash": "sha256-45mLX8vKgMg05dHPMdnDW90qUzfDXPtQB3mpLZX2MKU=",
-    "lastModified": 1758300408
+    "lastModified": 1758300408,
+    "patched": {
+      "path": "/nix/store/2j07zllwyrdyjg8fi8vnkmrk3iszpncc-source",
+      "narHash": "sha256-4g1WlJOWj08o1o5DDJvfBsSyGv03riPN7ruMlye/Ckc=",
+      "lastModified": 1758300408,
+      "patches": [
+        {
+          "source": "patches/waveforms/declare-nixpkgs.patch",
+          "file": "patches/waveforms/declare-nixpkgs.patch",
+          "sha256": "1b7774b34dde34f0f73c412a524dcc3172c06b7e3beb95b1aa074f0d08069571"
+        }
+      ],
+      "diff": "aeaee16c31a92bb50fd4b0a68f4b559ba1e2a5472276650a816e1698429848c1"
+    }
   },
   "zen-browser": {
     "type": "github",

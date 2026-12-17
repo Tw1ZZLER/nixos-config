@@ -49,9 +49,9 @@
     "type": "gitlab",
     "owner": "rycee",
     "repo": "nur-expressions",
-    "rev": "c511df3cc6a723855fac753ef5e6f2a343fcef44",
-    "narHash": "sha256-xtz9x3mjywhcX4xrBFyJ1epCOvvdkfM1u6Olt0640WY=",
-    "lastModified": 1797393774
+    "rev": "383b5a51f3f934c795f056118f1ef2164ad612fb",
+    "narHash": "sha256-sopLgSrHfF9igaezJQAnBHQEy50W+8bl37r1BJsJc70=",
+    "lastModified": 1797480175
   },
   "flake-parts": {
     "type": "github",
@@ -124,9 +124,9 @@
     "type": "github",
     "owner": "FlameFlag",
     "repo": "nixcord",
-    "rev": "da8c73cb59a36564e815a04cbfb106f8611a71fd",
-    "narHash": "sha256-jIylZe8ZXlwZYHPqLQH8t7+hAFeIMlr8BPoQm1g8HJY=",
-    "lastModified": 1797466273,
+    "rev": "9eb080ac1cebea6cbc8faa1965d190dd396d8247",
+    "narHash": "sha256-CsWpUp5YSoPNrMblYPgakZ+nZFzrQsijPdLFCa3EKD8=",
+    "lastModified": 1797480628,
     "public": true
   },
   "nixos-anywhere": {
@@ -160,9 +160,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "97360a3adad6ce85fc4e38f2b98ab8a6ed9002a3",
-    "narHash": "sha256-jPON7dJtbS7ojOos8ajZPUFnAB9nDaio79cXK3U8avo=",
-    "lastModified": 1797438021,
+    "rev": "eb5fdb2fbfef43e19ff10a534484e714e583844b",
+    "narHash": "sha256-WxQqawv1izGMi0lyIfLq/+siSynPmP8s6yaB5VqXN44=",
+    "lastModified": 1797479851,
     "public": true
   },
   "pano-scrobbler": {

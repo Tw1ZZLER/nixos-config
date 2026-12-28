@@ -6,9 +6,6 @@
 
     programs.nixcord = {
       enable = true;
-      discord = {
-        vencord.enable = true;
-      };
       vesktop.enable = true;
       # Midnight transparency toggles + translucent nord panels (compositor blur shows through)
       quickCss = ''

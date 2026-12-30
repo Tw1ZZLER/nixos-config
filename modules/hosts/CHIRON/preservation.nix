@@ -16,6 +16,9 @@
     # disk; there is nothing to commit.
     systemd.suppressedSystemUnits = ["systemd-machine-id-commit.service"];
 
+    # guarantee /persist is mounted in stage-1 initrd
+    fileSystems."/persist".neededForBoot = true;
+
     preservation = {
       enable = true;
 
@@ -65,6 +68,7 @@
             file = "/etc/machine-id";
             inInitrd = true;
             how = "symlink";
+            createLinkTarget = true;
           }
           {
             file = "/etc/nix/id_rsa";
@@ -85,7 +89,17 @@
             configureParent = true;
           }
           {
+            file = "/etc/ssh/ssh_host_rsa_key.pub";
+            how = "symlink";
+            configureParent = true;
+          }
+          {
             file = "/etc/ssh/ssh_host_ed25519_key";
+            how = "symlink";
+            configureParent = true;
+          }
+          {
+            file = "/etc/ssh/ssh_host_ed25519_key.pub";
             how = "symlink";
             configureParent = true;
           }

@@ -17,6 +17,7 @@ flake-parts = "flake-parts"
 import-tree = "import-tree"
 disko = "disko"
 sops-nix = "sops-nix"
+base16 = "base16"
 
 # ==============================================================================
 # Official NixOS, Darwin, and HM Package Sources
@@ -108,6 +109,10 @@ url = "gh:catppuccin/nix"
 
 [inputs.noctalia]
 url = "gh:noctalia-dev/noctalia/cachix"
+
+[inputs.base16]
+url = "gh:SenchoPens/base16.nix?rev=6f25db30fd031b5e4abc4731d538e76c2e268b4e"
+patches = ["patches/base16/declare-nixpkgs.patch"]
 
 # ==============================================================================
 # Personal Repositories

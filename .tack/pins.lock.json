@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "base16": "github:SenchoPens/base16.nix?rev=6f25db30fd031b5e4abc4731d538e76c2e268b4e",
     "catppuccin": "github:catppuccin/nix",
     "disko": "github:nix-community/disko",
     "firefox-addons": "gitlab:rycee/nur-expressions",
@@ -26,6 +27,28 @@
     "vimridian": "github:tw1zzler/vimridian",
     "waveforms": "github:DragonHuntrX/waveforms-flake-local",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
+  },
+  "base16": {
+    "type": "github",
+    "owner": "SenchoPens",
+    "repo": "base16.nix",
+    "rev": "6f25db30fd031b5e4abc4731d538e76c2e268b4e",
+    "narHash": "sha256-qIsgj5RJTE4zb3TEvX2hYAOowtt4K7ZXYz/4dQiNXIw=",
+    "lastModified": 1792239470,
+    "public": true,
+    "patched": {
+      "path": "/nix/store/6500cikmc5cy3zflrwgbprh5c94q0jb8-source",
+      "narHash": "sha256-wr874loqhNHPqB6BVeyhQagRXgDCZTU9xtdArJSXlXg=",
+      "lastModified": 1792239470,
+      "patches": [
+        {
+          "source": "patches/base16/declare-nixpkgs.patch",
+          "file": "patches/base16/declare-nixpkgs.patch",
+          "sha256": "60c5c6fbc7088d27055920ac11c50bd9676c9c11bffe91094b0f9306f709bba7"
+        }
+      ],
+      "diff": "7d9e88b0d8d1f7ed06a212143a96789ad1cb017ba8a82d7c77b2961f9860d786"
+    }
   },
   "catppuccin": {
     "type": "github",

@@ -36,6 +36,10 @@
     networking = {
       hostName = "CHIRON";
       networkmanager.enable = true;
+      interfaces.eno1.wakeOnLan = {
+        enable = true;
+        policy = ["magic"];
+      };
     };
 
     # Timezone

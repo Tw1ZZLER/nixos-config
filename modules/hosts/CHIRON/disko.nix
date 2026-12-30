@@ -9,7 +9,7 @@
 
     disko.devices.disk.main = {
       type = "disk";
-      device = "/dev/nvme0n1";
+      device = "/dev/disk/by-id/ata-FTM24N325H_CS20021900914";
       content = {
         type = "gpt";
         partitions = {

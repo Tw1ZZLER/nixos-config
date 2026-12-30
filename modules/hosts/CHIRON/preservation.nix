@@ -137,6 +137,22 @@
             mv /tmp/mnt/@root "/tmp/mnt/@root_old/$timestamp"
         fi
 
+        # Recursively delete a Btrfs subvolume and any nested subvolumes inside it
+        delete_subvolume_recursively() {
+            IFS=$'\n'
+            for i in $(btrfs subvolume list -o "$1" | cut -f 9- -d ' '); do
+                delete_subvolume_recursively "/tmp/mnt/$i"
+            done
+            btrfs subvolume delete "$1"
+        }
+
+        # Remove @root_old snapshots older than 30 days
+        if [ -d /tmp/mnt/@root_old ]; then
+          for old_root in $(find /tmp/mnt/@root_old -maxdepth 1 -mindepth 1 -mtime +30); do
+            delete_subvolume_recursively "$old_root"
+          done
+        fi
+
         btrfs subvolume create /tmp/mnt/@root
         umount /tmp/mnt
       '';

@@ -57,6 +57,9 @@ url = "gh:nix-community/nixos-anywhere"
 
 [inputs.nixos-raspberrypi]
 url = "gh:nvmd/nixos-raspberrypi/main"
+# Cache is built against this flake's locked nixos-26.05. Following our
+# nixos-unstable pin rebuilds linux_rpi from source.
+exclude_follow = ["nixpkgs"]
 
 [inputs.nix-flatpak]
 url = "gh:gmodena/nix-flatpak/?ref=latest"

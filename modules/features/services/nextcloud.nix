@@ -20,6 +20,11 @@
 
       config = {
         dbtype = "sqlite";
+        # nixos-26.05 defaults adminuser to "root" and requires a matching
+        # adminpassFile. Leave both unset so initial admin creation stays
+        # disabled; the live instance is already provisioned.
+        adminuser = null;
+        adminpassFile = null;
       };
 
       extraApps = {

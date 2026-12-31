@@ -27,6 +27,7 @@
       locale
       user-tw1zzler
       user-root
+      wipe-root
 
       # Virtualisation
       build-system-aarch64

@@ -1,9 +1,9 @@
-# Preservation configuration for REDMOND
+# Common preservation configuration for all machines
 # Explode root on every boot!
 # credit: https://www.youtube.com/watch?v=ZKBSWS7OOb4
 # credit: https://www.vimjoyer.com/vid89-impermanent
 {inputs, ...}: {
-  flake.nixosModules.REDMOND = {
+  flake.nixosModules.preservation = {
     imports = [
       inputs.preservation.nixosModules.default
     ];

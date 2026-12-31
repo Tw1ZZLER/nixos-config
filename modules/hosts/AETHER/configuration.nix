@@ -25,6 +25,7 @@
       # System
       nix-wrapper
       locale
+      preservation
       user-tw1zzler
       user-root
       wipe-root
